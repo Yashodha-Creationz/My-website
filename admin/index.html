@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ec">
+<title>Yashodha's Creationz | Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+</head>
+<body>
+<div id="loginView" class="login-shell">
+  <div class="login-card">
+    <img src="assets/logo-transparent.png" class="login-logo" alt="Yashodha's Creationz">
+    <div class="eyebrow">Private store management</div><h1>Welcome back</h1><p class="muted">Sign in to manage your divine collections.</p>
+    <form id="loginForm"><label>Email address<input id="loginEmail" type="email" autocomplete="username" required placeholder="Your admin email"></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label><button class="primary full" type="submit">Sign in securely <span>↗</span></button><p id="loginError" class="error" role="alert"></p></form>
+    <div class="login-foot">Yashodha's Creationz · Vrindavan Green</div>
+  </div>
+</div>
+<div id="appView" class="app hidden">
+  <aside class="sidebar" id="sidebar"><div class="side-brand"><img src="assets/logo-transparent.png" alt=""><div><b>Yashodha's</b><small>CREATIONZ · ADMIN</small></div></div>
+    <div class="side-label">WORKSPACE</div><nav id="mainNav">
+      <button class="nav-item active" data-page="dashboard"><span>◫</span> Dashboard</button>
+      <button class="nav-item" data-page="products"><span>◇</span> Products</button>
+      <button class="nav-item" data-page="categories"><span>▦</span> Categories</button>
+      <button class="nav-item" data-page="orders"><span>♧</span> Orders</button>
+      <button class="nav-item" data-page="enquiries"><span>✉</span> Enquiries <i id="enquiryBadge" class="nav-badge">0</i></button>
+      <button class="nav-item" data-page="testimonials"><span>♡</span> Testimonials</button>
+      <button class="nav-item" data-page="homepage"><span>✧</span> Homepage</button>
+      <button class="nav-item" data-page="settings"><span>⚙</span> Store settings</button>
+    </nav>
+    <div class="side-bottom"><div class="secure-note"> <span class="secure-dot"></span> Private admin session</div><button id="signOutBtn" class="logout">↪ Sign out</button></div>
+  </aside>
+  <main class="main"><header class="topbar"><button id="mobileMenu" class="icon-btn mobile-only" aria-label="Open menu">☰</button><div><div class="crumb">YASHODHA'S CREATIONZ <span>/</span> <b id="crumbPage">Dashboard</b></div><div class="welcome" id="pageGreeting">A graceful day to you.</div></div><div class="top-actions"><a class="view-site" href="https://yashodacreations.com" target="_blank" rel="noopener">View website ↗</a><div class="avatar" id="avatar">A</div></div></header>
+    <section id="pageContent" class="content"></section>
+  </main>
+</div>
+<div id="modalRoot"></div><div id="toast" class="toast" role="status"></div>
+<script src="admin.js"></script>
+</body></html>
