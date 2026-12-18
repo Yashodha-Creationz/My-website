@@ -1,57 +1,309 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Website</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            color: #222;
-            text-align: center;
-        }
-        header {
-            background: #172554;
-            color: white;
-            padding: 60px 20px;
-        }
-        main {
-            padding: 50px 20px;
-        }
-        .button {
-            display: inline-block;
-            padding: 12px 25px;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-        }
-        footer {
-            padding: 20px;
-            background: #172554;
-            color: white;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123f35">
+  <meta name="description" content="Yashodha's Creationz — devotional poshak, shringar and accessories, crafted with a mother's love for Krishna.">
+  <title>Yashodha's Creationz | Crafted with a Mother's Love for Krishna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green:#123f35; --green2:#1c5949; --gold:#b88a3b; --gold-light:#e4c98d;
+      --cream:#fbf7ef; --paper:#f3ecdf; --ink:#282820; --muted:#777265;
+      --wine:#6f2944; --line:rgba(45,57,43,.14); --white:#fffdf8;
+      --serif:'Cormorant Garamond',Georgia,serif; --sans:'DM Sans',Arial,sans-serif;
+      --shadow:0 18px 50px rgba(42,35,22,.10);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6}
+    a{color:inherit;text-decoration:none} button{font:inherit;cursor:pointer}
+    .announcement{background:var(--green);color:#f8ecd0;text-align:center;padding:9px 16px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+    .header{position:sticky;top:0;z-index:20;background:rgba(251,247,239,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav-wrap{max-width:1240px;margin:auto;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;min-width:230px}
+    .brand-mark{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;background:#fffaf0}
+    .brand-mark svg{width:29px;height:29px}
+    .brand-name{font-family:var(--serif);font-size:25px;line-height:.92;font-weight:700;color:var(--green);letter-spacing:.01em}
+    .brand-name small{display:block;font-family:var(--sans);font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+    .nav{display:flex;align-items:center;gap:27px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4f5148}
+    .nav a:hover{color:var(--gold)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .icon-btn,.menu-btn{border:1px solid var(--line);background:transparent;color:var(--green);width:39px;height:39px;border-radius:50%;display:grid;place-items:center}
+    .menu-btn{display:none}
+    .hero{max-width:1440px;margin:auto;min-height:610px;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);overflow:hidden}
+    .hero-copy{padding:92px clamp(32px,8vw,118px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative}
+    .eyebrow{color:var(--gold);font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:12px}
+    .eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-family:var(--serif);font-size:clamp(50px,6vw,82px);line-height:.92;font-weight:500;color:var(--green);margin:23px 0}
+    h1 em{font-weight:400;color:var(--wine)}
+    .hero-copy>p{max-width:440px;color:#666457;font-size:14px;line-height:1.9}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 23px;background:var(--green);color:#fffaf0;border:1px solid var(--green);font-size:10px;letter-spacing:.16em;text-transform:uppercase;transition:.25s}
+    .button:hover{background:var(--wine);border-color:var(--wine);transform:translateY(-2px)}
+    .button.outline{background:transparent;color:var(--green);border-color:var(--gold)}
+    .hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}
+    .hero-note{margin-top:40px;color:#8b806d;font-family:var(--serif);font-size:19px;font-style:italic}
+    .hero-art{position:relative;min-height:610px;background:#d9c8a8;overflow:hidden}
+    .hero-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:saturate(.82)}
+    .hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,63,53,.10),transparent 40%),linear-gradient(0deg,rgba(30,25,17,.28),transparent 45%)}
+    .hero-seal{position:absolute;z-index:2;right:35px;bottom:34px;width:116px;height:116px;border:1px solid rgba(255,250,240,.8);border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff8e8;font-family:var(--serif);font-size:17px;line-height:1.05;transform:rotate(-8deg);background:rgba(18,63,53,.22);backdrop-filter:blur(4px)}
+    .hero-seal span{font-family:var(--sans);font-size:7px;letter-spacing:.18em;text-transform:uppercase;display:block;margin-top:6px}
+    .trust-strip{display:grid;grid-template-columns:repeat(4,1fr);max-width:1160px;margin:-1px auto 0;background:var(--white);border:1px solid var(--line);position:relative;z-index:3}
+    .trust-item{text-align:center;padding:23px 12px;border-right:1px solid var(--line);font-family:var(--serif);font-size:19px;color:var(--green)}
+    .trust-item:last-child{border:0}.trust-item small{display:block;font:9px var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+    section{padding:92px 28px}.container{max-width:1160px;margin:auto}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 42px}
+    .section-head .eyebrow{justify-content:center}.section-head .eyebrow:after{content:"";width:34px;height:1px;background:var(--gold)}
+    h2{font-family:var(--serif);font-size:clamp(38px,4.5vw,56px);line-height:1.02;color:var(--green);font-weight:500;margin:14px 0}
+    .section-head p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}
+    .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .category-card{position:relative;min-height:330px;overflow:hidden;background:#e4d7c3}
+    .category-card img{width:100%;height:330px;object-fit:cover;transition:transform .6s}
+    .category-card:hover img{transform:scale(1.06)}
+    .category-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(15,35,28,.76))}
+    .category-info{position:absolute;z-index:1;bottom:22px;left:22px;color:#fff}
+    .category-info small{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#e9d39d}
+    .category-info h3{font:500 30px var(--serif);margin:4px 0 0}
+    .shop-section{background:#f2ecdf}
+    .filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:-10px 0 32px}
+    .filter{border:1px solid var(--line);padding:9px 15px;background:transparent;color:#6b685d;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+    .filter.active,.filter:hover{background:var(--green);color:#fff;border-color:var(--green)}
+    .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .product-card{background:var(--white);border:1px solid rgba(45,57,43,.08);position:relative}
+    .product-photo{height:265px;overflow:hidden;background:#e8dece;position:relative}
+    .product-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .product-card:hover .product-photo img{transform:scale(1.05)}
+    .tag{position:absolute;top:13px;left:13px;background:#fffaf0;color:var(--wine);font-size:8px;letter-spacing:.14em;text-transform:uppercase;padding:6px 9px}
+    .product-info{padding:17px 17px 19px}
+    .product-type{font-size:8px;color:var(--gold);letter-spacing:.17em;text-transform:uppercase}
+    .product-info h3{font:600 23px var(--serif);color:var(--green);margin:5px 0}
+    .product-desc{font-size:11px;color:var(--muted);min-height:34px}
+    .product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+    .price{font-size:13px;font-weight:700;color:var(--green)}.price small{font-size:9px;color:#9b9588;font-weight:400;display:block}
+    .add-btn{border:0;background:transparent;color:var(--wine);font-size:9px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding:5px 0}
+    .demo-note{text-align:center;color:#8a806f;font-size:10px;margin-top:24px}
+    .story{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
+    .story-image{position:relative;padding:0 28px 28px 0}
+    .story-image img{width:100%;height:510px;object-fit:cover;display:block}
+    .story-image:after{content:"";position:absolute;right:0;bottom:0;width:70%;height:70%;border:1px solid var(--gold);z-index:-1}
+    .story-copy p{color:var(--muted);font-size:13px;line-height:2}
+    .story-quote{font:italic 27px var(--serif);color:var(--wine);border-left:2px solid var(--gold);padding-left:20px;margin:28px 0}
+    .promise{background:var(--green);color:#f8efdc;text-align:center;padding:76px 25px}
+    .promise h2{color:#f8efdc}.promise p{max-width:690px;margin:0 auto;color:#d8d4c3;font-size:13px;line-height:2}
+    .promise .eyebrow{justify-content:center;color:var(--gold-light)}.promise .eyebrow:after{content:"";width:34px;height:1px;background:var(--gold)}
+    .promise-mark{font-size:28px;color:var(--gold-light);margin:16px 0}
+    .testimonials{background:var(--paper)}
+    .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .review{padding:28px;background:var(--white);border:1px solid var(--line)}
+    .stars{color:var(--gold);letter-spacing:.18em;font-size:12px}
+    .review blockquote{font:italic 23px/1.35 var(--serif);color:var(--green);margin:15px 0 20px}
+    .review small{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+    .faq-list{max-width:780px;margin:auto}
+    details{border-bottom:1px solid var(--line);padding:19px 0}
+    summary{cursor:pointer;list-style:none;font:600 22px var(--serif);color:var(--green);display:flex;justify-content:space-between;gap:15px}
+    summary:after{content:"+";color:var(--gold);font:20px var(--sans)}details[open] summary:after{content:"−"}
+    details p{font-size:12px;color:var(--muted);line-height:1.9;margin:12px 25px 0 0}
+    .contact{background:#efe6d7}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+    .contact-copy p{font-size:13px;color:var(--muted);line-height:1.9}
+    .contact-line{display:flex;gap:13px;align-items:center;margin:22px 0;color:var(--green);font-size:12px}
+    .contact-line b{display:block;font:600 18px var(--serif)}
+    .contact-form{background:var(--white);padding:30px;box-shadow:var(--shadow)}
+    .field{margin-bottom:16px}.field label{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#716d60;margin-bottom:7px}
+    .field input,.field textarea,.field select{width:100%;padding:13px;border:1px solid var(--line);background:#fffdf8;font:12px var(--sans);color:var(--ink);outline:none}
+    .field input:focus,.field textarea:focus{border-color:var(--gold)}
+    .field textarea{min-height:100px;resize:vertical}
+    .form-note{font-size:9px;color:#8a806f;margin-top:12px}
+    footer{background:#0e3029;color:#eee4cf;padding:58px 28px 22px}
+    .footer-grid{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:35px}
+    .footer-brand{font:600 31px var(--serif);color:#f4e7c8}.footer-grid p{font-size:11px;color:#c3c0b2;line-height:1.9;max-width:270px}
+    .footer-grid h4{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light);margin:8px 0 17px}
+    .footer-grid a{display:block;font-size:11px;color:#d6d1c3;margin:10px 0}.footer-grid a:hover{color:var(--gold-light)}
+    .footer-bottom{max-width:1160px;margin:40px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;gap:20px;color:#aaa99b;font-size:9px;letter-spacing:.06em}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--green);color:white;padding:13px 18px;font-size:11px;opacity:0;pointer-events:none;transition:.3s;z-index:50;box-shadow:var(--shadow)}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:900px){.nav{gap:14px}.hero-copy{padding:65px 45px}.category-grid,.product-grid{grid-template-columns:repeat(2,1fr)}.story{gap:35px}.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:650px){
+      .nav-wrap{padding:11px 17px}.brand{min-width:0}.brand-name{font-size:21px}.nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--cream);padding:20px 25px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.nav.open{display:flex}.menu-btn{display:grid}
+      .hero{grid-template-columns:1fr}.hero-copy{padding:65px 27px 50px;order:2}.hero-art{min-height:390px;order:1}.hero-seal{width:90px;height:90px;font-size:14px;right:18px;bottom:18px}
+      .trust-strip{grid-template-columns:repeat(2,1fr);margin:0 12px}.trust-item:nth-child(2){border-right:0}.trust-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      section{padding:70px 19px}.category-grid,.product-grid{gap:11px}.category-card,.category-card img{height:250px;min-height:250px}.category-info{left:13px;bottom:14px}.category-info h3{font-size:24px}
+      .product-photo{height:205px}.product-info{padding:13px}.product-info h3{font-size:20px}.product-desc{font-size:10px}
+      .story,.contact-grid{grid-template-columns:1fr;gap:35px}.story-image img{height:380px}.review-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr;gap:25px}.footer-grid>div:first-child{grid-column:1/-1}.footer-bottom{flex-direction:column}
+      .contact-form{padding:22px}
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>Welcome to My Website</h1>
-        <p>Hosted free using GitHub Pages</p>
-    </header>
+  <div class="announcement">A little devotion, a lot of love · Made for your beloved Kanha</div>
+  <header class="header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Yashodha's Creationz home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 34C18 25 21 17 29 7" stroke="#1c5949" stroke-width="1.8" stroke-linecap="round"/><path d="M27.5 8.5C34 8 36 13 32 18C29 21 25 20 23 17C21 13 23 10 27.5 8.5Z" fill="#1c5949"/><path d="M28.7 11.2C31.4 11.1 32.8 13.1 30.8 15.5C29.5 17.1 27.5 16.9 26.5 15.2C25.6 13.5 26.5 11.8 28.7 11.2Z" fill="#d8b66d"/><path d="M20 34C17 27 12 23 7 22" stroke="#b88a3b" stroke-width="1.5" stroke-linecap="round"/><path d="M8 22C3 19 5 13 10 13C14 13 16 17 14 20C13 22 10 23 8 22Z" fill="#6f2944"/><circle cx="20" cy="34" r="2" fill="#b88a3b"/></svg>
+        </span>
+        <span class="brand-name">Yashodha's Creationz<small>Devotion in every detail</small></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#home">Home</a><a href="#collections">Collections</a><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#reviews">Love Notes</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="icon-btn" href="#shop" aria-label="Explore collection">♡</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
 
-    <main>
-        <h2>Hello World!</h2>
-        <p>My website is now online.</p>
-        <a href="mailto:hello@example.com" class="button">
-            Contact Us
-        </a>
-    </main>
+  <main>
+    <section class="hero" id="home" style="padding:0">
+      <div class="hero-copy">
+        <div class="eyebrow">A devotional boutique</div>
+        <h1>Little things.<br><em>Divine love.</em></h1>
+        <p>Thoughtfully chosen poshak, shringar and keepsakes for the little one who fills every heart with joy. Each detail is inspired by devotion and made to feel special.</p>
+        <div class="hero-buttons"><a class="button" href="#shop">Explore the collection <span>↗</span></a><a class="button outline" href="#story">Our story</a></div>
+        <div class="hero-note">“Crafted with a Mother's Love for Krishna.”</div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1?auto=format&fit=crop&w=1400&q=85" alt="Traditional Indian textile detail">
+        <div class="hero-seal">Made with<br>bhakti<span>Yashodha's Creationz</span></div>
+      </div>
+    </section>
 
-    <footer>
-        Copyright © 2026 My Website
-    </footer>
+    <div class="trust-strip">
+      <div class="trust-item">Made with love<small>Thoughtful details</small></div>
+      <div class="trust-item">Inspired by bhakti<small>Devotional designs</small></div>
+      <div class="trust-item">A special touch<small>For every occasion</small></div>
+      <div class="trust-item">Personal care<small>From our family to yours</small></div>
+    </div>
+
+    <section id="collections">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Explore our world</div><h2>Collections made<br>with devotion</h2><p>Discover thoughtful details, festive colours and timeless touches for your daily rituals and special celebrations.</p></div>
+        <div class="category-grid">
+          <a class="category-card" href="#shop" data-filter-link="Poshak"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80" alt="Colourful traditional fabric"><div class="category-info"><small>01 · Dress & adorn</small><h3>Poshak</h3></div></a>
+          <a class="category-card" href="#shop" data-filter-link="Shringar"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80" alt="Traditional jewellery"><div class="category-info"><small>02 · Beautiful details</small><h3>Shringar</h3></div></a>
+          <a class="category-card" href="#shop" data-filter-link="Jewellery"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80" alt="Gold-toned jewellery"><div class="category-info"><small>03 · A golden touch</small><h3>Jewellery</h3></div></a>
+          <a class="category-card" href="#shop" data-filter-link="Accessories"><img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=800&q=80" alt="Decorative accessories"><div class="category-info"><small>04 · Finishing touches</small><h3>Accessories</h3></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">A little something special</div><h2>Curated favourites</h2><p>A preview of the collection. Product names, photographs and prices below are demonstration content and can be replaced with your actual catalogue.</p></div>
+        <div class="filters" role="group" aria-label="Filter products">
+          <button class="filter active" data-filter="All">All pieces</button><button class="filter" data-filter="Poshak">Poshak</button><button class="filter" data-filter="Shringar">Shringar</button><button class="filter" data-filter="Jewellery">Jewellery</button><button class="filter" data-filter="Accessories">Accessories</button>
+        </div>
+        <div class="product-grid" id="productGrid">
+          <article class="product-card" data-category="Poshak"><div class="product-photo"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80" alt="Festive fabric poshak"><span class="tag">Bestseller · Demo</span></div><div class="product-info"><div class="product-type">Poshak</div><h3>Peacock Grace Poshak</h3><div class="product-desc">A festive-inspired look in rich traditional hues.</div><div class="product-bottom"><div class="price">₹599 <small>Demo price</small></div><button class="add-btn" data-product="Peacock Grace Poshak">Enquire ↗</button></div></div></article>
+          <article class="product-card" data-category="Shringar"><div class="product-photo"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80" alt="Decorative shringar jewellery"><span class="tag">New · Demo</span></div><div class="product-info"><div class="product-type">Shringar</div><h3>Golden Shringar Set</h3><div class="product-desc">Delicate finishing touches for a divine presentation.</div><div class="product-bottom"><div class="price">₹349 <small>Demo price</small></div><button class="add-btn" data-product="Golden Shringar Set">Enquire ↗</button></div></div></article>
+          <article class="product-card" data-category="Jewellery"><div class="product-photo"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80" alt="Traditional gold-toned ornaments"></div><div class="product-info"><div class="product-type">Jewellery</div><h3>Rajwadi Ornament Set</h3><div class="product-desc">A classic gold-toned accent with a timeless feel.</div><div class="product-bottom"><div class="price">₹449 <small>Demo price</small></div><button class="add-btn" data-product="Rajwadi Ornament Set">Enquire ↗</button></div></div></article>
+          <article class="product-card" data-category="Accessories"><div class="product-photo"><img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=700&q=80" alt="Decorative accessory detail"><span class="tag">Handpicked · Demo</span></div><div class="product-info"><div class="product-type">Accessories</div><h3>Festive Finishing Touch</h3><div class="product-desc">A charming accent for celebrations and everyday joy.</div><div class="product-bottom"><div class="price">₹249 <small>Demo price</small></div><button class="add-btn" data-product="Festive Finishing Touch">Enquire ↗</button></div></div></article>
+        </div>
+        <p class="demo-note">* Demonstration catalogue only. Please confirm actual availability, sizes and pricing before publishing as a live shop.</p>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="container story">
+        <div class="story-image"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=85" alt="Intricate traditional jewellery detail"></div>
+        <div class="story-copy"><div class="eyebrow">The heart behind the craft</div><h2>A mother's love,<br>a little more divine.</h2><p>Yashodha's Creationz is inspired by the warmth of a mother's devotion and the joy of dressing every moment with love. We celebrate thoughtful details, traditional inspiration and the little rituals that make faith feel close to home.</p><p>From festive accents to everyday adornments, our aim is to bring together beauty, care and a personal touch in every creation.</p><div class="story-quote">“Every little detail carries a little prayer.”</div><a class="button outline" href="#contact">Get in touch ↗</a></div>
+      </div>
+    </section>
+
+    <section class="promise">
+      <div class="eyebrow">Our little promise</div><div class="promise-mark">✦</div><h2>Made to make moments meaningful.</h2><p>We believe devotion lives in the details — in the colours we choose, the care we take and the love that goes into every thoughtful finishing touch. Thank you for letting us be part of your celebrations.</p>
+    </section>
+
+    <section class="testimonials" id="reviews">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Kind words</div><h2>Love notes from our community</h2><p>These are sample testimonials for layout preview. Replace them with genuine customer feedback before launch.</p></div>
+        <div class="review-grid">
+          <div class="review"><div class="stars">★★★★★</div><blockquote>“Beautiful detailing and such a thoughtful presentation. It felt truly special.”</blockquote><small>— Sample customer review</small></div>
+          <div class="review"><div class="stars">★★★★★</div><blockquote>“The colours and finishing were lovely. You can feel the care behind it.”</blockquote><small>— Sample customer review</small></div>
+          <div class="review"><div class="stars">★★★★★</div><blockquote>“A lovely little addition to our festive preparations. Would happily recommend.”</blockquote><small>— Sample customer review</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">A little help</div><h2>Frequently asked questions</h2><p>Helpful information for your first visit. Update these answers to match your actual order and delivery policies.</p></div>
+        <div class="faq-list">
+          <details><summary>How can I place an order?</summary><p>Browse the collection and use the enquiry button to ask about a product. We can confirm availability, final pricing and ordering details personally.</p></details>
+          <details><summary>Can I request a custom colour or design?</summary><p>Customisation may depend on the product and availability. Please contact us with your requirements before placing an order.</p></details>
+          <details><summary>Do you deliver across India?</summary><p>Delivery locations, charges and timelines are to be confirmed. Please contact us with your PIN code for current information.</p></details>
+          <details><summary>How can I care for the pieces?</summary><p>Keep delicate pieces dry, store them separately and handle embellishments gently. Follow any product-specific care instructions provided with your order.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy"><div class="eyebrow">We would love to hear from you</div><h2>Let's make something special.</h2><p>Have a question, a custom request or want to know more about a piece? Send us a note and we'll be happy to help.</p>
+          <div class="contact-line"><span>✉</span><div><b>Email us</b>Replace with your business email</div></div>
+          <div class="contact-line"><span>◎</span><div><b>Instagram</b>Connect your Instagram profile</div></div>
+          <div class="contact-line"><span>☏</span><div><b>WhatsApp</b>Replace with your business number</div></div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" placeholder="Enter your name" required></div>
+          <div class="field"><label for="email">Email or phone</label><input id="email" name="email" placeholder="How can we reach you?" required></div>
+          <div class="field"><label for="interest">I'm interested in</label><select id="interest" name="interest"><option>General enquiry</option><option>Poshak</option><option>Shringar</option><option>Jewellery</option><option>Accessories</option><option>Custom request</option></select></div>
+          <div class="field"><label for="message">Your message</label><textarea id="message" name="message" placeholder="Tell us what you're looking for..."></textarea></div>
+          <button class="button" type="submit">Prepare enquiry ↗</button>
+          <div class="form-note">Demo form: it opens an email draft. Add your real business email in the script before launch.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand">Yashodha's Creationz</div><p>Crafted with a Mother's Love for Krishna. Devotion in every detail, and a little beauty in every moment.</p></div>
+      <div><h4>Explore</h4><a href="#collections">Collections</a><a href="#shop">Shop favourites</a><a href="#story">Our story</a></div>
+      <div><h4>Help</h4><a href="#faq">FAQs</a><a href="#contact">Contact us</a><a href="#contact">Order enquiries</a></div>
+      <div><h4>Follow along</h4><a href="#contact">Instagram · Add profile link</a><a href="#contact">WhatsApp · Add business link</a><a href="#home">Back to top ↑</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Yashodha's Creationz. All rights reserved.</span><span>Made with devotion · India</span></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    // EDIT BEFORE LAUNCH: replace this with the business email address.
+    const BUSINESS_EMAIL = "hello@example.com";
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2800);}
+    document.getElementById('year').textContent=new Date().getFullYear();
+    document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+    document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+    document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+      const filter=btn.dataset.filter;
+      document.querySelectorAll('.product-card').forEach(card=>card.style.display=(filter==='All'||card.dataset.category===filter)?'':'none');
+    }));
+    document.querySelectorAll('[data-filter-link]').forEach(link=>link.addEventListener('click',()=>{
+      const filter=link.dataset.filterLink;
+      document.querySelectorAll('.filter').forEach(b=>{b.classList.toggle('active',b.dataset.filter===filter)});
+      document.querySelectorAll('.product-card').forEach(card=>card.style.display=card.dataset.category===filter?'':'none');
+    }));
+    document.querySelectorAll('[data-product]').forEach(btn=>btn.addEventListener('click',()=>{
+      const product=btn.dataset.product;
+      const subject=encodeURIComponent('Product enquiry: '+product);
+      const body=encodeURIComponent('Hello Yashodha\\'s Creationz,\\n\\nI would like to know more about '+product+'. Please share availability and current pricing.\\n\\nThank you.');
+      if(BUSINESS_EMAIL==='hello@example.com'){showToast('Demo enquiry: add your business email in index.html to activate.');return;}
+      window.location.href=`mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+    }));
+    document.getElementById('contactForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      if(BUSINESS_EMAIL==='hello@example.com'){showToast('Demo form: add your business email in index.html to activate.');return;}
+      const data=new FormData(e.target);
+      const subject=encodeURIComponent('Website enquiry — '+data.get('interest'));
+      const body=encodeURIComponent(`Name: ${data.get('name')}\\nContact: ${data.get('email')}\\nInterest: ${data.get('interest')}\\n\\n${data.get('message')}`);
+      window.location.href=`mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+    });
+  </script>
 </body>
 </html>
