@@ -150,14 +150,14 @@ footer{background:#1d3e2c;color:#f4efdf;padding:48px 25px 18px}.footgrid{max-wid
 <footer><div class="footgrid"><div><img class="footlogo" src="logo-transparent.png" alt="Yashodha's Creationz logo"><p>Divine Poshak · Shringar · Jewellery for Laddu Gopal. Crafted with a mother's love for Krishna.</p></div><div><h4>Explore</h4><a href="#collections">Collections</a><a href="#shop">Featured creations</a><a href="#story">Our story</a></div><div><h4>Customer care</h4><a href="#faq">FAQs</a><a href="#contact">Contact us</a><a href="#contact">Product enquiries</a></div><div><h4>Stay connected</h4><a href="#contact">Instagram · Add profile link</a><a href="#contact">WhatsApp · Add business link</a><a href="#home">Back to top ↑</a></div></div><div class="footbottom"><span>© <span id="year"></span> Yashodha's Creationz. All rights reserved.</span><span>Made with devotion · India</span></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
-const BUSINESS_EMAIL="hello@example.com"; // Replace with the real business email.
+const BUSINESS_EMAIL="info@yashodacreations.com"; // Replace with the real business email.
 const toast=document.getElementById('toast');let timer;
 function notify(t){toast.textContent=t;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),2600)}
 document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('menu').addEventListener('click',()=>document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('open')));
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.filter;document.querySelectorAll('.product').forEach(p=>p.style.display=f==='All'||p.dataset.category===f?'':'none')}));
 document.querySelectorAll('[data-filter-link]').forEach(a=>a.addEventListener('click',()=>{const f=a.dataset.filterLink;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));document.querySelectorAll('.product').forEach(p=>p.style.display=p.dataset.category===f?'':'none')}));
-function sendMail(subject,body){if(BUSINESS_EMAIL==='hello@example.com'){notify('Demo enquiry — add your business email in index.html first.');return}location.href=`mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}
+function sendMail(subject,body){if(BUSINESS_EMAIL==='info@yashodacreations.com'){notify('Demo enquiry — add your business email in index.html first.');return}location.href=`mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}
 document.querySelectorAll('[data-product]').forEach(b=>b.addEventListener('click',()=>sendMail('Product enquiry: '+b.dataset.product,`Namaste Yashodha's Creationz,\\n\\nI would like to know more about ${b.dataset.product}. Please share availability and current pricing.\\n\\nThank you.`)));
 document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);sendMail('Website enquiry — '+d.get('interest'),`Name: ${d.get('name')}\\nContact: ${d.get('contact')}\\nInterest: ${d.get('interest')}\\n\\n${d.get('message')}`)});
 </script>
